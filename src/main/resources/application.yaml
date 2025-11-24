@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: spring-ai-graph-rag
+
+  # 1. Ollama Configuration
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: gpt-oss:20b
+        options:
+          temperature: 0.0
+      embedding:
+        model: nomic-embed-text
+
+    # 2. OpenSearch Configuration
+    vectorstore:
+      opensearch:
+        uris: http://localhost:9200
+        index-name: book_chunks
+        username: # Leave empty if security disabled
+        password: # Leave empty if security disabled
+        mapping: true # Allow Spring AI to attempt mapping creation
+
+  # 3. Neo4j Configuration
+  neo4j:
+    uri: bolt://localhost:7687
+    authentication:
+      username: neo4j
+      password: password123
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method  # Sorts endpoints by HTTP method
+
+# Custom properties for file ingestion
+app:
+  docs-path: ./books
